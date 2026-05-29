@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77", "wheel", "setuptools_scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphix-legacy-transpiler"
+description = "Former transpiler implemented in Graphix"
+readme = "README.md"
+requires-python = ">=3.10,<3.15"
+dependencies = [
+    "graphix>=0.3.5",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.3",
+]
+typing = [
+    "mypy>=2.1.0",
+    "pyright>=1.1.409",
+]
+
+[tool.setuptools_scm]
+version_file = "graphix/_version.py"
+
+[tool.mypy]
+# Keep in sync with pyright
+files = ["graphix_legacy_transpiler", "tests"]
+strict = true
+
+[tool.pyright]
+# Keep in sync with mypy
+include = ["graphix_legacy_transpiler", "tests"]
+reportUnknownArgumentType = "information"
+reportUnknownLambdaType = "information"
+reportUnknownMemberType = "information"
+reportUnknownParameterType = "information"
+reportUnknownVariableType = "information"
+# reportInvalidTypeVarUse is a warning by default
+reportInvalidTypeVarUse = "error"
+
+[tool.uv.sources]
+graphix = { git = "https://github.com/TeamGraphix/graphix.git" }
